@@ -461,6 +461,35 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
   .modal .m-actions{padding:14px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .modal .m-actions .btn{min-width:0;padding:13px 10px;font-size:14.5px}
 }
+/* ===== final QA: tablet/phone hero stability (desktop >1180 untouched) ===== */
+/* reserve the tallest slide's copy height so the carousel never jumps */
+@media(max-width:980px){
+  .hero-inner{min-height:calc(var(--hero-band) + 436px);align-items:stretch}
+  .hero-inner>div:first-child{display:flex;flex-direction:column}
+  .hero .cta-row{margin-top:auto;padding-top:20px}
+}
+@media(max-width:600px){
+  .hero-inner{min-height:calc(var(--hero-band) + 359px)}
+  .hero .cta-row{padding-top:16px}
+  /* collapsed rail is just the toggle pill, clear of the stats strip */
+  .rail.collapsed{padding:4px}
+  .rail.collapsed .r-toggle{width:34px}
+}
+@media(min-width:981px) and (max-width:1180px){
+  .hero-inner{min-height:688px}
+  .hero-dots{background:rgba(16,9,5,.5);padding:7px 11px;border-radius:999px;bottom:16px}
+}
+/* stats strip: keep "25kg · 1,000kg" on one line beside the rail */
+@media(min-width:601px) and (max-width:1180px){
+  .stats b{font-size:clamp(19px,2.7vw,27px);white-space:nowrap}
+  .stats .cell:last-child{padding-right:66px}
+}
+@media(min-width:601px) and (max-width:719px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stats .cell:nth-child(odd){border-left:0}
+  .stats .cell:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .stats .cell:last-child{padding-right:66px}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero-track,.ph-carousel,.ph-carousel .q-track,.quick-card,.hero-shade,.m-track{transition:none}
@@ -1504,6 +1533,12 @@ document.getElementById("wx-copy").addEventListener("click",copyWechatNum);
 
 /* rail */
 var rail=document.getElementById("rail");
+/* phones: start collapsed so the rail never covers the hero/stats text */
+if(window.matchMedia("(max-width:600px)").matches){
+  rail.classList.add("collapsed");
+  var rt=document.getElementById("rail-toggle");
+  rt.textContent="‹";rt.setAttribute("aria-label","Expand contact buttons");
+}
 document.getElementById("rail-toggle").addEventListener("click",function(){
   rail.classList.toggle("collapsed");
   this.textContent=rail.classList.contains("collapsed")?"‹":"›";
