@@ -601,7 +601,7 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
       </div>
       <div class="cta-row">
         <a class="btn btn-red" href="#featured" data-en="Featured Products" data-zh="查看主推产品">Featured Products</a>
-        <a class="btn btn-ghostw" href="https://wa.me/8613172368156" target="_blank" rel="noopener" data-en="WhatsApp Inquiry" data-zh="WhatsApp 询价">WhatsApp Inquiry</a>
+        <a class="btn btn-ghostw wa-inquiry" href="https://wa.me/8613172368156" target="_blank" rel="noopener" data-en="WhatsApp Inquiry" data-zh="微信询价">WhatsApp Inquiry</a>
       </div>
     </div>
     <div class="quick-card">
@@ -661,7 +661,7 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
           </div>
           <div class="feat-actions">
             <button class="btn btn-red" type="button" data-product="brown" data-en="View Details" data-zh="查看详情">View Details</button>
-            <a class="btn btn-outline" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20brown%20fused%20alumina." target="_blank" rel="noopener" data-en="Inquire" data-zh="询价">Inquire</a>
+            <a class="btn btn-outline wa-inquiry" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20brown%20fused%20alumina." target="_blank" rel="noopener" data-en="Inquire" data-zh="微信询价">Inquire</a>
           </div>
         </div>
       </article>
@@ -683,7 +683,7 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
           </div>
           <div class="feat-actions">
             <button class="btn btn-red" type="button" data-product="garnet" data-en="View Details" data-zh="查看详情">View Details</button>
-            <a class="btn btn-outline" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20natural%20garnet%20abrasive." target="_blank" rel="noopener" data-en="Inquire" data-zh="询价">Inquire</a>
+            <a class="btn btn-outline wa-inquiry" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20to%20inquire%20about%20natural%20garnet%20abrasive." target="_blank" rel="noopener" data-en="Inquire" data-zh="微信询价">Inquire</a>
           </div>
         </div>
       </article>
@@ -1040,7 +1040,7 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
     </div>
     <div class="inquiry-bar">
       <p data-en="<b>Guangdong Jinhong New Materials Co., Ltd.</b> — brown fused alumina &amp; natural garnet featured, full abrasive range in stock.<span class='addr-line'><b>Address:</b> No. 21, Xiebian Section, Guangfo Road, Dali Town, Nanhai District, Foshan, Guangdong, China</span>" data-zh="<b>广东金红新材料有限公司</b>——主推棕刚玉与石榴石砂，磨料全品类现货。<span class='addr-line'><b>公司地址：</b>佛山市南海区大沥镇广佛路谢边路段21号</span>"><b>Guangdong Jinhong New Materials Co., Ltd.</b> — brown fused alumina &amp; natural garnet featured, full abrasive range in stock.<span class="addr-line"><b>Address:</b> No. 21, Xiebian Section, Guangfo Road, Dali Town, Nanhai District, Foshan, Guangdong, China</span></p>
-      <a class="btn btn-red" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20a%20quotation.%20Product%3A%20%20Grade%2FGrit%3A%20%20Quantity%3A%20%20Destination%20port%3A%20" target="_blank" rel="noopener" data-en="Send Inquiry on WhatsApp" data-zh="WhatsApp 发送询价">Send Inquiry on WhatsApp</a>
+      <a class="btn btn-red wa-inquiry" href="https://wa.me/8613172368156?text=Hello%2C%20I%20would%20like%20a%20quotation.%20Product%3A%20%20Grade%2FGrit%3A%20%20Quantity%3A%20%20Destination%20port%3A%20" target="_blank" rel="noopener" data-en="Send Inquiry on WhatsApp" data-zh="微信询价">Send Inquiry on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1164,7 +1164,7 @@ footer{background:#100b07;color:#b8a88f;padding:52px 0 calc(34px + max(env(safe-
         </dl>
         </div>
         <div class="m-actions">
-          <a class="btn btn-wa" id="m-wa" href="https://wa.me/8613172368156" target="_blank" rel="noopener" data-en="WhatsApp Inquiry" data-zh="WhatsApp 询价">WhatsApp Inquiry</a>
+          <a class="btn btn-wa wa-inquiry" id="m-wa" href="https://wa.me/8613172368156" target="_blank" rel="noopener" data-en="WhatsApp Inquiry" data-zh="微信询价">WhatsApp Inquiry</a>
           <a class="btn btn-outline" id="m-mail" href="mailto:harrison.abrasive@gmail.com" data-en="Email Inquiry" data-zh="邮件询价">Email Inquiry</a>
         </div>
       </div>
@@ -1584,9 +1584,17 @@ document.getElementById("rail-top").addEventListener("click",function(){window.s
 /* wechat qr popup */
 var wxOverlay=document.getElementById("wx-overlay");
 document.getElementById("rail-wechat").addEventListener("click",function(){wxOverlay.classList.add("on");});
+/* 中文模式：询价按钮改为微信询价，点击打开微信二维码；英文模式保持 WhatsApp 跳转 */
+document.querySelectorAll(".wa-inquiry").forEach(function(a){
+  a.addEventListener("click",function(e){
+    if(lang==="zh"){e.preventDefault();wxOverlay.classList.add("on");}
+  });
+});
 document.getElementById("wx-close").addEventListener("click",function(){wxOverlay.classList.remove("on");});
 wxOverlay.addEventListener("click",function(e){if(e.target===wxOverlay)wxOverlay.classList.remove("on");});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")wxOverlay.classList.remove("on");});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&wxOverlay.classList.contains("on")){wxOverlay.classList.remove("on");e.stopImmediatePropagation();}
+});
 
 /* language */
 function setLang(l){
@@ -1595,6 +1603,9 @@ function setLang(l){
   document.title=l==="en"?"Guangdong Jinhong New Materials — Brown Fused Alumina & Natural Garnet":"广东金红新材料有限公司";
   document.querySelectorAll("[data-en]").forEach(function(el){el.innerHTML=el.dataset[l];});
   document.querySelectorAll("[data-alt-en]").forEach(function(el){el.alt=l==="en"?el.dataset.altEn:el.dataset.altZh;});
+  document.querySelectorAll(".wa-inquiry").forEach(function(a){
+    if(l==="zh")a.setAttribute("aria-haspopup","dialog");else a.removeAttribute("aria-haspopup");
+  });
   document.getElementById("btn-en").classList.toggle("on",l==="en");
   document.getElementById("btn-zh").classList.toggle("on",l==="zh");
   updateHeroCopy();
